@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VR Accessibility Storyboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --panel: #12121a;
+    --border: #1e1e2e;
+    --accent: #00e5ff;
+    --accent2: #ff4d8d;
+    --accent3: #a78bfa;
+    --text: #e8e8f0;
+    --muted: #6b6b88;
+    --frame-num: #1a1a28;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    padding: 48px 32px;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 10%, rgba(0,229,255,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 50% at 80% 90%, rgba(167,139,250,0.07) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.3em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #fff 30%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.05em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 2px;
+    max-width: 1400px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .frame {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+  }
+
+  .frame:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    z-index: 2;
+  }
+
+  .frame:nth-child(2) .scene-visual { --col: var(--accent); }
+  .frame:nth-child(3) .scene-visual { --col: #7dd3fc; }
+  .frame:nth-child(4) .scene-visual { --col: var(--accent3); }
+  .frame:nth-child(5) .scene-visual { --col: var(--accent2); }
+  .frame:nth-child(6) .scene-visual { --col: #34d399; }
+
+  .scene-visual {
+    --col: var(--accent);
+    height: 240px;
+    background: var(--frame-num);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Grid overlay on all scenes */
+  .scene-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* ---- Scene 1: VR Room ---- */
+  .s1-room {
+    width: 200px;
+    height: 130px;
+    border: 1.5px solid rgba(0,229,255,0.3);
+    position: relative;
+    perspective: 300px;
+  }
+  .s1-floor {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 40px;
+    background: linear-gradient(to top, rgba(0,229,255,0.08), transparent);
+    border-top: 1px solid rgba(0,229,255,0.2);
+  }
+  .s1-horizon {
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 1px;
+    background: rgba(0,229,255,0.15);
+  }
+  .s1-lines {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .s1-lines::before, .s1-lines::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 1px;
+    height: 100%;
+    background: rgba(0,229,255,0.08);
+    transform-origin: top center;
+  }
+  .s1-lines::before { transform: rotate(-30deg); }
+  .s1-lines::after { transform: rotate(30deg); }
+  .s1-user {
+    position: absolute;
+    bottom: 38px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .s1-head {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent);
+    background: rgba(0,229,255,0.1);
+  }
+  .s1-body {
+    width: 2px; height: 22px;
+    background: var(--accent);
+    opacity: 0.6;
+  }
+  .s1-joystick {
+    position: absolute;
+    bottom: 12px;
+    right: 16px;
+    font-size: 20px;
+    opacity: 0.6;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.9} }
+
+  /* ---- Scene 2: Exploration ---- */
+  .s2-path {
+    width: 220px; height: 140px;
+    position: relative;
+  }
+  .s2-track {
+    position: absolute;
+    bottom: 20px; left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 90px;
+    border-left: 2px dashed rgba(124,211,255,0.4);
+    border-right: 2px dashed rgba(124,211,255,0.4);
+    border-radius: 0 0 40px 40px / 0 0 30px 30px;
+  }
+  .s2-arrow {
+    position: absolute;
+    top: 10px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 22px;
+    color: #7dd3fc;
+    animation: float 1.5s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-6px)} }
+  .s2-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(124,211,255,0.2);
+    border: 1px solid rgba(124,211,255,0.4);
+  }
+  .s2-marker {
+    width: 8px; height: 8px;
+    background: #7dd3fc;
+    border-radius: 50%;
+    position: absolute;
+    box-shadow: 0 0 8px #7dd3fc;
+  }
+
+  /* ---- Scene 3: Radial Menu ---- */
+  .s3-menu {
+    position: relative;
+    width: 180px; height: 180px;
+  }
+  .s3-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 1.5px solid rgba(167,139,250,0.3);
+    animation: spin 8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .s3-ring::before {
+    content: '';
+    position: absolute;
+    top: -3px; left: 50%;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent3);
+    box-shadow: 0 0 10px var(--accent3);
+    transform: translateX(-50%);
+  }
+  .s3-center {
+    position: absolute;
+    inset: 30%;
+    border-radius: 50%;
+    background: rgba(167,139,250,0.15);
+    border: 1px solid rgba(167,139,250,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .s3-segment {
+    position: absolute;
+    font-size: 9px;
+    color: var(--accent3);
+    opacity: 0.8;
+    font-family: 'DM Mono', monospace;
+    background: rgba(167,139,250,0.1);
+    border: 1px solid rgba(167,139,250,0.3);
+    padding: 3px 5px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  .hand-icon {
+    position: absolute;
+    bottom: 20px; right: 30px;
+    font-size: 24px;
+    animation: raise 2s ease-in-out infinite;
+  }
+  @keyframes raise { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  /* ---- Scene 4: Selection ---- */
+  .s4-menu {
+    position: relative;
+    width: 200px; height: 160px;
+  }
+  .s4-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    font-size: 10px;
+    color: var(--muted);
+    margin-bottom: 4px;
+    transition: all 0.3s;
+    font-family: 'DM Mono', monospace;
+  }
+  .s4-item.active {
+    border-color: var(--accent3);
+    color: #fff;
+    background: rgba(167,139,250,0.15);
+    box-shadow: 0 0 12px rgba(167,139,250,0.2);
+  }
+  .s4-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+    flex-shrink: 0;
+  }
+  .s4-item.active .s4-dot {
+    background: var(--accent3);
+    box-shadow: 0 0 6px var(--accent3);
+  }
+  .s4-cursor {
+    position: absolute;
+    right: 24px;
+    top: 30px;
+    font-size: 16px;
+    animation: blink 1s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* ---- Scene 5: Impaired Vision ---- */
+  .s5-view {
+    width: 100%; height: 100%;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .s5-blur-layer {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,77,141,0.05);
+    backdrop-filter: blur(3px);
+  }
+  .s5-tunnel {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 45% 45% at 50% 50%, transparent 40%, rgba(10,10,15,0.95) 70%, rgba(10,10,15,1) 100%);
+  }
+  .s5-scene {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+  .s5-obstacles {
+    display: flex;
+    gap: 16px;
+  }
+  .s5-obs {
+    width: 20px; height: 40px;
+    background: rgba(255,77,141,0.2);
+    border: 1px solid rgba(255,77,141,0.4);
+    border-radius: 2px;
+    filter: blur(1.5px);
+  }
+  .s5-label {
+    font-size: 9px;
+    color: var(--accent2);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    opacity: 0.8;
+    filter: blur(0.5px);
+  }
+  .s5-warning {
+    position: absolute;
+    top: 12px; left: 50%;
+    transform: translateX(-50%);
+    font-size: 9px;
+    color: var(--accent2);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+
+  /* ---- Scene 6: Reset ---- */
+  .s6-reset {
+    position: relative;
+    width: 200px; height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .s6-wave {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(52,211,153,0.4);
+    animation: ripple 2s ease-out infinite;
+  }
+  .s6-wave:nth-child(2) { animation-delay: 0.5s; }
+  .s6-wave:nth-child(3) { animation-delay: 1s; }
+  @keyframes ripple {
+    0% { width: 30px; height: 30px; opacity: 1; }
+    100% { width: 160px; height: 160px; opacity: 0; }
+  }
+  .s6-center-btn {
+    position: relative;
+    z-index: 1;
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: rgba(52,211,153,0.15);
+    border: 2px solid #34d399;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    box-shadow: 0 0 20px rgba(52,211,153,0.3);
+  }
+  .s6-label {
+    position: absolute;
+    bottom: 8px;
+    font-size: 9px;
+    color: #34d399;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ---- Frame Bottom Info ---- */
+  .frame-info {
+    padding: 20px 24px;
+    border-top: 1px solid var(--border);
+  }
+
+  .frame-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .frame-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .frame-tag {
+    font-size: 9px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid currentColor;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .tag-movement { color: var(--accent); }
+  .tag-vision { color: #7dd3fc; }
+  .tag-ui { color: var(--accent3); }
+  .tag-select { color: var(--accent3); }
+  .tag-impaired { color: var(--accent2); }
+  .tag-reset { color: #34d399; }
+
+  .frame-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 10px;
+    color: #fff;
+  }
+
+  .frame-caption {
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--muted);
+    border-left: 2px solid var(--border);
+    padding-left: 12px;
+  }
+
+  .frame-meta {
+    display: flex;
+    gap: 16px;
+    margin-top: 14px;
+  }
+
+  .meta-item {
+    font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .meta-item span {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .connector-line {
+    position: absolute;
+    right: -1px; top: 50%;
+    width: 3px; height: 40px;
+    background: var(--accent);
+    transform: translateY(-50%);
+    opacity: 0.3;
+    z-index: 3;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 48px;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">VR Accessibility Experience · Design Document</div>
+  <h1>Storyboard</h1>
+  <p class="subtitle">6 Scenes · Visual Impairment Simulation · Interaction Flow</p>
+</div>
+
+<div class="grid">
+
+  <!-- Frame 1 -->
+  <div class="frame">
+    <div class="scene-visual">
+      <div class="s1-room">
+        <div class="s1-lines"></div>
+        <div class="s1-horizon"></div>
+        <div class="s1-floor"></div>
+        <div class="s1-user">
+          <div class="s1-head"></div>
+          <div class="s1-body"></div>
+        </div>
+        <div class="s1-joystick">🕹️</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <div class="frame-header">
+        <span class="frame-number">Frame 01</span>
+        <span class="frame-tag tag-movement">Movement</span>
+      </div>
+      <div class="frame-title">Entering the VR Environment</div>
+      <div class="frame-caption">"User enters the VR space. Movement is controlled with the left joystick—accessible for seated and wheelchair users."</div>
+      <div class="frame-meta">
+        <div class="meta-item">Input: <span>Left Joystick</span></div>
+        <div class="meta-item">Mode: <span>Entry</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 2 -->
+  <div class="frame">
+    <div class="scene-visual">
+      <div class="s2-path">
+        <div class="s2-track"></div>
+        <div class="s2-arrow">↑</div>
+        <div class="s2-dot" style="width:60px;height:60px;top:60px;left:80px;opacity:0.4;"></div>
+        <div class="s2-dot" style="width:35px;height:35px;top:40px;left:20px;opacity:0.3;"></div>
+        <div class="s2-marker" style="bottom:30px;left:50%;transform:translateX(-50%);"></div>
+        <div class="s2-marker" style="top:30px;left:30px;opacity:0.5;"></div>
+        <div class="s2-marker" style="top:50px;right:25px;opacity:0.5;"></div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <div class="frame-header">
+        <span class="frame-number">Frame 02</span>
+        <span class="frame-tag tag-vision">Baseline</span>
+      </div>
+      <div class="frame-title">Exploring With Default Vision</div>
+      <div class="frame-caption">"User explores environment with default clarity to establish a baseline for comparison."</div>
+      <div class="frame-meta">
+        <div class="meta-item">Vision: <span>Clear</span></div>
+        <div class="meta-item">State: <span>Default</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 3 -->
+  <div class="frame">
+    <div class="scene-visual">
+      <div class="s3-menu">
+        <div class="s3-ring"></div>
+        <div class="s3-center">☰</div>
+        <div class="s3-segment" style="top:8px;left:50%;transform:translateX(-50%)">Blur</div>
+        <div class="s3-segment" style="right:4px;top:38%">Low Contrast</div>
+        <div class="s3-segment" style="bottom:8px;left:50%;transform:translateX(-50%)">Blind Spot</div>
+        <div class="s3-segment" style="left:4px;top:38%">Tunnel</div>
+      </div>
+      <div class="hand-icon">✋</div>
+    </div>
+    <div class="frame-info">
+      <div class="frame-header">
+        <span class="frame-number">Frame 03</span>
+        <span class="frame-tag tag-ui">UI / Menu</span>
+      </div>
+      <div class="frame-title">Activating the Radial Menu</div>
+      <div class="frame-caption">"User opens radial menu to access simulated visual impairments."</div>
+      <div class="frame-meta">
+        <div class="meta-item">Trigger: <span>Right Hand / Button</span></div>
+        <div class="meta-item">Options: <span>4 Filters</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 4 -->
+  <div class="frame">
+    <div class="scene-visual">
+      <div class="s4-menu">
+        <div class="s4-item">
+          <div class="s4-dot"></div>Blur
+        </div>
+        <div class="s4-item active">
+          <div class="s4-dot"></div>Tunnel Vision
+        </div>
+        <div class="s4-item">
+          <div class="s4-dot"></div>Low Contrast
+        </div>
+        <div class="s4-item">
+          <div class="s4-dot"></div>Blind Spot
+        </div>
+        <div class="s4-item">
+          <div class="s4-dot"></div>Color Deficit
+        </div>
+        <div class="s4-cursor">◀</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <div class="frame-header">
+        <span class="frame-number">Frame 04</span>
+        <span class="frame-tag tag-select">Selection</span>
+      </div>
+      <div class="frame-title">Selecting a Visual Impairment</div>
+      <div class="frame-caption">"User selects a specific impairment filter to apply in real time."</div>
+      <div class="frame-meta">
+        <div class="meta-item">Selected: <span>Tunnel Vision</span></div>
+        <div class="meta-item">Apply: <span>Realtime</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 5 -->
+  <div class="frame">
+    <div class="scene-visual">
+      <div class="s5-view">
+        <div class="s5-blur-layer"></div>
+        <div class="s5-tunnel"></div>
+        <div class="s5-warning">⚠ TUNNEL VISION ACTIVE</div>
+        <div class="s5-scene">
+          <div class="s5-obstacles">
+            <div class="s5-obs"></div>
+            <div class="s5-obs" style="height:28px;margin-top:12px;"></div>
+            <div class="s5-obs"></div>
+          </div>
+          <div class="s5-label">Navigation Impaired</div>
+        </div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <div class="frame-header">
+        <span class="frame-number">Frame 05</span>
+        <span class="frame-tag tag-impaired">Impaired</span>
+      </div>
+      <div class="frame-title">Navigating With Impaired Vision</div>
+      <div class="frame-caption">"User moves through the space again to feel how visual impairment affects navigation and spatial awareness."</div>
+      <div class="frame-meta">
+        <div class="meta-item">Filter: <span>Tunnel Vision</span></div>
+        <div class="meta-item">Difficulty: <span>High</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Frame 6 -->
+  <div class="frame">
+    <div class="scene-visual">
+      <div class="s6-reset">
+        <div class="s6-wave"></div>
+        <div class="s6-wave"></div>
+        <div class="s6-wave"></div>
+        <div class="s6-center-btn">✓</div>
+        <div class="s6-label">Vision Restored</div>
+      </div>
+    </div>
+    <div class="frame-info">
+      <div class="frame-header">
+        <span class="frame-number">Frame 06</span>
+        <span class="frame-tag tag-reset">Reset</span>
+      </div>
+      <div class="frame-title">Resetting to Default Vision</div>
+      <div class="frame-caption">"User presses left trigger to reset to default vision and quickly compare accessibility between clear and impaired views."</div>
+      <div class="frame-meta">
+        <div class="meta-item">Input: <span>Left Trigger</span></div>
+        <div class="meta-item">State: <span>Clear / Reset</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>VR Accessibility Simulation · Storyboard v1.0 · 6 Frames</footer>
+
+</body>
+</html>
